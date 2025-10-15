@@ -1,0 +1,252 @@
+-------------------------------------
+Translated Report (Full Report Below)
+-------------------------------------
+
+Process:               libresprite [7445]
+Path:                  /Volumes/VOLUME/*/libresprite.app/Contents/MacOS/libresprite
+Identifier:            libresprite.libresprite.github
+Version:               1.0.0 (1.0.0)
+Code Type:             ARM-64 (Native)
+Parent Process:        launchd [1]
+User ID:               501
+
+Date/Time:             2025-10-15 15:49:51.0003 -0400
+OS Version:            macOS 15.1 (24B83)
+Report Version:        12
+Anonymous UUID:        13285D42-FD47-4F34-565A-3CE775D76ABC
+
+Sleep/Wake UUID:       8A31E372-394B-4CA7-A841-6A926F89906F
+
+Time Awake Since Boot: 1400000 seconds
+Time Since Wake:       14410 seconds
+
+System Integrity Protection: enabled
+
+Crashed Thread:        0
+
+Exception Type:        EXC_BAD_ACCESS (SIGKILL (Code Signature Invalid))
+Exception Codes:       UNKNOWN_0x32 at 0x00000001051c0000
+Exception Codes:       0x0000000000000032, 0x00000001051c0000
+
+Termination Reason:    Namespace CODESIGNING, Code 2 Invalid Page
+
+VM Region Info: 0x1051c0000 is in 0x1051c0000-0x1051cc000;  bytes after start: 0  bytes before end: 49151
+      REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL
+      mapped file                 1051a0000-1051c0000    [  128K] r--/rwx SM=COW  Object_id=a24f2324
+--->  mapped file                 1051c0000-1051cc000    [   48K] r-x/rwx SM=COW  Object_id=a24f2324
+      VM_ALLOCATE (reserved)      1051cc000-1051e0000    [   80K] rw-/rwx SM=NUL  reserved VM address space (unallocated)
+
+Thread 0 Crashed:
+0   dyld                          	       0x190047740 dyld3::MachOFile::isMachO(Diagnostics&, unsigned long long) const + 40
+1   dyld                          	       0x1900164bc dyld4::Loader::mapSegments(Diagnostics&, dyld4::RuntimeState&, char const*, unsigned long long, dyld4::Loader::CodeSignatureInFile const&, bool, dyld3::Array<dyld4::Loader::Region> const&, bool, bool, dyld4::Loader::FileValidationInfo const&) + 1064
+2   dyld                          	       0x190020498 invocation function for block in dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 88
+3   dyld                          	       0x19001fe4c dyld4::JustInTimeLoader::withRegions(dyld3::MachOFile const*, void (dyld3::Array<dyld4::Loader::Region> const&) block_pointer) + 296
+4   dyld                          	       0x1900203dc invocation function for block in dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 484
+5   dyld                          	       0x190024b24 dyld4::SyscallDelegate::withReadOnlyMappedFile(Diagnostics&, char const*, bool, void (void const*, unsigned long, bool, dyld4::FileID const&, char const*) block_pointer) const + 132
+6   dyld                          	       0x1900201c4 dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 208
+7   dyld                          	       0x190013f18 dyld4::Loader::makeDiskLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 172
+8   dyld                          	       0x190015780 invocation function for block in dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&) + 2556
+9   dyld                          	       0x1900145d8 dyld4::Loader::forEachResolvedAtPathVar(dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, dyld4::ProcessConfig::PathOverrides::Type, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) + 780
+10  dyld                          	       0x190003668 dyld4::ProcessConfig::PathOverrides::forEachPathVariant(char const*, dyld3::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const + 556
+11  dyld                          	       0x19001410c dyld4::Loader::forEachPath(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) + 264
+12  dyld                          	       0x190014804 dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&) + 492
+13  dyld                          	       0x19001e104 invocation function for block in dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&) + 516
+14  dyld                          	       0x19003a2a8 invocation function for block in mach_o::Header::forEachLinkedDylib(void (char const*, mach_o::LinkedDylibAttributes, mach_o::Version32, mach_o::Version32, bool&) block_pointer) const + 136
+15  dyld                          	       0x190039ae4 mach_o::Header::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const + 284
+16  dyld                          	       0x190039fa8 mach_o::Header::forEachLinkedDylib(void (char const*, mach_o::LinkedDylibAttributes, mach_o::Version32, mach_o::Version32, bool&) block_pointer) const + 160
+17  dyld                          	       0x19001dde0 dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&) + 164
+18  dyld                          	       0x1900010d4 dyld4::prepare(dyld4::APIs&, dyld3::MachOAnalyzer const*) + 1232
+19  dyld                          	       0x190000bc0 dyld4::start(dyld4::KernelArgs*, void*, void*)::$_0::operator()() const + 544
+20  dyld                          	       0x19000005c start + 2304
+
+
+Thread 0 crashed with ARM Thread State (64-bit):
+    x0: 0x00000001051c0000   x1: 0x000000016b2fde28   x2: 0x000000000000c000   x3: 0x0000000000040012
+    x4: 0x0000000000000003   x5: 0x0000000000000000   x6: 0x0000000000000000   x7: 0x0000000000000000
+    x8: 0x00000001f54978ec   x9: 0x00000001f5499150  x10: 0x0000000000000012  x11: 0x0000000000000001
+   x12: 0x0800000000014000  x13: 0x0000000000000000  x14: 0x000000000000bff0  x15: 0x000000016b2ffae2
+   x16: 0x00000000000000c5  x17: 0x000000018fffdf58  x18: 0x0000000000000000  x19: 0x000000016b2fde28
+   x20: 0x0000000000000003  x21: 0x000000016b2fde28  x22: 0x000000016b2fd8a8  x23: 0x0000000000020000
+   x24: 0x0000000000000000  x25: 0x000000016b2fd61c  x26: 0x0000000000000000  x27: 0x00000001051c0000
+   x28: 0x0000000000000040   fp: 0x000000016b2fd000   lr: 0x00000001900164bc
+    sp: 0x000000016b2fcff0   pc: 0x0000000190047740 cpsr: 0x20001000
+   far: 0x00000001051c0000  esr: 0x92000007 (Data Abort) byte read Translation fault
+
+Binary Images:
+       0x104af0000 -        0x104eb7fff libresprite.libresprite.github (1.0.0) <dd397f44-7560-31c0-8a68-8e0716ff1533> /Volumes/VOLUME/*/libresprite.app/Contents/MacOS/libresprite
+       0x18fffa000 -        0x19007c7b3 dyld (*) <6beafde4-b011-3e47-8aae-4d7b6e4bb7e8> /usr/lib/dyld
+               0x0 - 0xffffffffffffffff ??? (*) <00000000-0000-0000-0000-000000000000> ???
+
+External Modification Summary:
+  Calls made by other processes targeting this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by all processes on this machine:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+
+VM Region Summary:
+ReadOnly portion of Libraries: Total=591.3M resident=0K(0%) swapped_out_or_unallocated=591.3M(100%)
+Writable regions: Total=8352K written=96K(1%) resident=96K(1%) swapped_out=0K(0%) unallocated=8256K(99%)
+
+                                VIRTUAL   REGION 
+REGION TYPE                        SIZE    COUNT (non-coalesced) 
+===========                     =======  ======= 
+STACK GUARD                       56.0M        1 
+Stack                             8176K        1 
+VM_ALLOCATE (reserved)              80K        1         reserved VM address space (unallocated)
+__DATA                              27K        2 
+__DATA_CONST                       216K        2 
+__DATA_DIRTY                         7K        1 
+__LINKEDIT                       587.0M        2 
+__TEXT                            4396K        2 
+__TPRO_CONST                       272K        1 
+mapped file                        176K        2 
+page table in kernel                96K        1 
+===========                     =======  ======= 
+TOTAL                            656.1M       16 
+TOTAL, minus reserved VM space   656.1M       16 
+
+
+
+-----------
+Full Report
+-----------
+
+{"app_name":"libresprite","timestamp":"2025-10-15 15:49:51.00 -0400","app_version":"1.0.0","slice_uuid":"dd397f44-7560-31c0-8a68-8e0716ff1533","build_version":"1.0.0","platform":1,"bundleID":"libresprite.libresprite.github","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.1 (24B83)","roots_installed":0,"name":"libresprite","incident_id":"B2CC50A3-EF6B-4660-A8B4-FF395C3A92B1"}
+{
+  "uptime" : 1400000,
+  "procRole" : "Background",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "MacBookPro17,1",
+  "coalitionID" : 205645,
+  "osVersion" : {
+    "train" : "macOS 15.1",
+    "build" : "24B83",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2025-10-15 15:49:51.0003 -0400",
+  "codeSigningMonitor" : 1,
+  "incident" : "B2CC50A3-EF6B-4660-A8B4-FF395C3A92B1",
+  "pid" : 7445,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "procLaunch" : "2025-10-15 15:49:46.6620 -0400",
+  "procStartAbsTime" : 34081330138382,
+  "procExitAbsTime" : 34081432979069,
+  "procName" : "libresprite",
+  "procPath" : "\/Volumes\/VOLUME\/*\/libresprite.app\/Contents\/MacOS\/libresprite",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.0.0","CFBundleVersion":"1.0.0","CFBundleIdentifier":"libresprite.libresprite.github"},
+  "storeInfo" : {"deviceIdentifierForVendor":"F4564646-A2D6-53E0-B330-2DBE5955D70B","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "libresprite.libresprite.github",
+  "crashReporterKey" : "13285D42-FD47-4F34-565A-3CE775D76ABC",
+  "codeSigningID" : "libresprite.libresprite.github",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 587203072,
+  "codeSigningValidationCategory" : 0,
+  "codeSigningTrustLevel" : 4294967295,
+  "instructionByteStream" : {"beforePC":"fyMD1fRPvqn9ewGp\/UMAkfMDAapfbADxiAAAVGEBANAhSDyRGwAAFA==","atPC":"CABAuemsn1LJ7q9yPwVIa+EBAFTJWZ9Sqd2\/cgoUQLkpBQARHwEJaw=="},
+  "bootSessionUUID" : "A7235B07-2E28-4FAD-962D-6F3682F4241D",
+  "wakeTime" : 14410,
+  "sleepWakeUUID" : "8A31E372-394B-4CA7-A841-6A926F89906F",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x1051c0000 is in 0x1051c0000-0x1051cc000;  bytes after start: 0  bytes before end: 49151\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      mapped file                 1051a0000-1051c0000    [  128K] r--\/rwx SM=COW  Object_id=a24f2324\n--->  mapped file                 1051c0000-1051cc000    [   48K] r-x\/rwx SM=COW  Object_id=a24f2324\n      VM_ALLOCATE (reserved)      1051cc000-1051e0000    [   80K] rw-\/rwx SM=NUL  reserved VM address space (unallocated)",
+  "exception" : {"codes":"0x0000000000000032, 0x00000001051c0000","rawCodes":[50,4380688384],"type":"EXC_BAD_ACCESS","signal":"SIGKILL (Code Signature Invalid)","subtype":"UNKNOWN_0x32 at 0x00000001051c0000"},
+  "termination" : {"flags":0,"code":2,"namespace":"CODESIGNING","indicator":"Invalid Page"},
+  "vmregioninfo" : "0x1051c0000 is in 0x1051c0000-0x1051cc000;  bytes after start: 0  bytes before end: 49151\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      mapped file                 1051a0000-1051c0000    [  128K] r--\/rwx SM=COW  Object_id=a24f2324\n--->  mapped file                 1051c0000-1051cc000    [   48K] r-x\/rwx SM=COW  Object_id=a24f2324\n      VM_ALLOCATE (reserved)      1051cc000-1051e0000    [   80K] rw-\/rwx SM=NUL  reserved VM address space (unallocated)",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":30062605,"threadState":{"x":[{"value":4380688384},{"value":6093266472},{"value":49152},{"value":262162},{"value":3},{"value":0},{"value":0},{"value":0},{"value":8410200300,"symbolLocation":172,"symbol":"_main_thread"},{"value":8410206544,"symbolLocation":0,"symbol":"errno"},{"value":18},{"value":1},{"value":576460752303505408},{"value":0},{"value":49136},{"value":6093273826},{"value":197},{"value":6710878040,"symbolLocation":56,"symbol":"fcntl"},{"value":0},{"value":6093266472},{"value":3},{"value":6093266472},{"value":6093265064},{"value":131072},{"value":0},{"value":6093264412},{"value":0},{"value":4380688384},{"value":64}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6710977724},"cpsr":{"value":536875008},"fp":{"value":6093262848},"sp":{"value":6093262832},"esr":{"value":2449473543,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6711179072,"matchesCrashFrame":1},"far":{"value":4380688384}},"frames":[{"imageOffset":317248,"symbol":"dyld3::MachOFile::isMachO(Diagnostics&, unsigned long long) const","symbolLocation":40,"imageIndex":1},{"imageOffset":115900,"symbol":"dyld4::Loader::mapSegments(Diagnostics&, dyld4::RuntimeState&, char const*, unsigned long long, dyld4::Loader::CodeSignatureInFile const&, bool, dyld3::Array<dyld4::Loader::Region> const&, bool, bool, dyld4::Loader::FileValidationInfo const&)","symbolLocation":1064,"imageIndex":1},{"imageOffset":156824,"symbol":"invocation function for block in dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":88,"imageIndex":1},{"imageOffset":155212,"symbol":"dyld4::JustInTimeLoader::withRegions(dyld3::MachOFile const*, void (dyld3::Array<dyld4::Loader::Region> const&) block_pointer)","symbolLocation":296,"imageIndex":1},{"imageOffset":156636,"symbol":"invocation function for block in dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":484,"imageIndex":1},{"imageOffset":174884,"symbol":"dyld4::SyscallDelegate::withReadOnlyMappedFile(Diagnostics&, char const*, bool, void (void const*, unsigned long, bool, dyld4::FileID const&, char const*) block_pointer) const","symbolLocation":132,"imageIndex":1},{"imageOffset":156100,"symbol":"dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":208,"imageIndex":1},{"imageOffset":106264,"symbol":"dyld4::Loader::makeDiskLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":172,"imageIndex":1},{"imageOffset":112512,"symbol":"invocation function for block in dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&)","symbolLocation":2556,"imageIndex":1},{"imageOffset":107992,"symbol":"dyld4::Loader::forEachResolvedAtPathVar(dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, dyld4::ProcessConfig::PathOverrides::Type, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)","symbolLocation":780,"imageIndex":1},{"imageOffset":38504,"symbol":"dyld4::ProcessConfig::PathOverrides::forEachPathVariant(char const*, dyld3::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const","symbolLocation":556,"imageIndex":1},{"imageOffset":106764,"symbol":"dyld4::Loader::forEachPath(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)","symbolLocation":264,"imageIndex":1},{"imageOffset":108548,"symbol":"dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&)","symbolLocation":492,"imageIndex":1},{"imageOffset":147716,"symbol":"invocation function for block in dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)","symbolLocation":516,"imageIndex":1},{"imageOffset":262824,"symbol":"invocation function for block in mach_o::Header::forEachLinkedDylib(void (char const*, mach_o::LinkedDylibAttributes, mach_o::Version32, mach_o::Version32, bool&) block_pointer) const","symbolLocation":136,"imageIndex":1},{"imageOffset":260836,"symbol":"mach_o::Header::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const","symbolLocation":284,"imageIndex":1},{"imageOffset":262056,"symbol":"mach_o::Header::forEachLinkedDylib(void (char const*, mach_o::LinkedDylibAttributes, mach_o::Version32, mach_o::Version32, bool&) block_pointer) const","symbolLocation":160,"imageIndex":1},{"imageOffset":146912,"symbol":"dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)","symbolLocation":164,"imageIndex":1},{"imageOffset":28884,"symbol":"dyld4::prepare(dyld4::APIs&, dyld3::MachOAnalyzer const*)","symbolLocation":1232,"imageIndex":1},{"imageOffset":27584,"symbol":"dyld4::start(dyld4::KernelArgs*, void*, void*)::$_0::operator()() const","symbolLocation":544,"imageIndex":1},{"imageOffset":24668,"symbol":"start","symbolLocation":2304,"imageIndex":1}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4373544960,
+    "CFBundleShortVersionString" : "1.0.0",
+    "CFBundleIdentifier" : "libresprite.libresprite.github",
+    "size" : 3964928,
+    "uuid" : "dd397f44-7560-31c0-8a68-8e0716ff1533",
+    "path" : "\/Volumes\/VOLUME\/*\/libresprite.app\/Contents\/MacOS\/libresprite",
+    "name" : "libresprite",
+    "CFBundleVersion" : "1.0.0"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6710861824,
+    "size" : 534452,
+    "uuid" : "6beafde4-b011-3e47-8aae-4d7b6e4bb7e8",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6710050816,
+  "size" : 4753752064,
+  "uuid" : "58694c6f-fec3-316e-a11c-b2fa3c2f6559"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=591.3M resident=0K(0%) swapped_out_or_unallocated=591.3M(100%)\nWritable regions: Total=8352K written=96K(1%) resident=96K(1%) swapped_out=0K(0%) unallocated=8256K(99%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nSTACK GUARD                       56.0M        1 \nStack                             8176K        1 \nVM_ALLOCATE (reserved)              80K        1         reserved VM address space (unallocated)\n__DATA                              27K        2 \n__DATA_CONST                       216K        2 \n__DATA_DIRTY                         7K        1 \n__LINKEDIT                       587.0M        2 \n__TEXT                            4396K        2 \n__TPRO_CONST                       272K        1 \nmapped file                        176K        2 \npage table in kernel                96K        1 \n===========                     =======  ======= \nTOTAL                            656.1M       16 \nTOTAL, minus reserved VM space   656.1M       16 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+
+  }
+},
+  "logWritingSignature" : "48aed54b1b0b0c2cd8a28944dcd7570efb8af93a",
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "644114de41e7236e6177f9bd",
+      "factorPackIds" : {
+
+      },
+      "deploymentId" : 240000013
+    },
+    {
+      "rolloutId" : "6434420a89ec2e0a7a38bf5a",
+      "factorPackIds" : {
+
+      },
+      "deploymentId" : 240000011
+    }
+  ],
+  "experiments" : [
+    {
+      "treatmentId" : "f18344bb-554f-48ae-8449-e108a8813a55",
+      "experimentId" : "6685b5584477001000e8c6c9",
+      "deploymentId" : 400000009
+    }
+  ]
+}
+}
+
+Model: MacBookPro17,1, BootROM 11881.41.5, proc 8:4:4 processors, 16 GB, SMC 
+Graphics: Apple M1, Apple M1, Built-In
+Display: Color LCD, 2560 x 1600 Retina, Main, MirrorOff, Online
+Memory Module: LPDDR4, Hynix
+AirPort: spairport_wireless_card_type_wifi (0x14E4, 0x4378), wl0: Jul 26 2024 20:49:57 version 18.20.458.0.7.8.173 FWID 01-544d6458
+IO80211_driverkit-1315.7 "IO80211_driverkit-1315.7" Sep 28 2024 16:04:40
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports
+Network Service: Wi-Fi, AirPort, en0
+USB Device: USB31Bus
+USB Device: USB31Bus
+Thunderbolt Bus: MacBook Pro, Apple Inc.
+Thunderbolt Bus: MacBook Pro, Apple Inc.
